@@ -1,0 +1,158 @@
+# ============================ VioletDiscord ============================
+# KEEP THIS FILE PRIVATE: the bot token is a password for your bot.
+#
+# Developer Portal -> Bot: enable ALL of "Server Members Intent" and "Message Content Intent".
+# Invite scopes: bot + applications.commands. Permissions: View Channels, Send Messages,
+# Embed Links, Read Message History, Manage Roles (only if you use verified-role-id).
+# The bot's role must be ABOVE the verified role.
+
+bot-token: "PUT_YOUR_BOT_TOKEN_HERE"
+# Your Discord server (guild) ID. Used for /verify, membership checks and role assignment.
+guild-id: "000000000000000000"
+
+channels:
+  events: "000000000000000000"   # join / leave / advancements
+  chat: "000000000000000000"     # #live_chat (2-way)
+  console: "000000000000000000"  # PRIVATE channel! anything typed here runs as a console command
+  verify: "000000000000000000"   # #verify - the only place /verify works
+  claims: "000000000000000000"   # optional: staff channel for claim requests ("000..." = off)
+  pvp: "000000000000000000"      # optional: PvP toggles / kills log ("000..." = off)
+
+require-link:
+  enabled: true
+  # Role given after a successful /verify ("" = none)
+  verified-role-id: ""
+  code-expire-minutes: 10
+  # Wrong guesses allowed: a code is cancelled after this many wrong tries, and a Discord user
+  # who makes this many wrong attempts is locked out of /verify for lockout-minutes
+  max-code-attempts: 3
+  lockout-minutes: 10
+  # Delete normal chat messages in #verify (staff with Manage Messages are exempt; the bot needs Manage Messages there)
+  delete-verify-chat: true
+  # 0 = unlimited Minecraft accounts per Discord user
+  max-accounts-per-discord: 1
+  # Players (UUIDs) that may join without verification (emergency access if the bot is down)
+  bypass-uuids: []
+
+pvp:
+  # PvP state for players who never used /pvp (false = everyone starts safe)
+  default-enabled: false
+  # After hitting/being hit by a player you cannot switch PvP off for this many seconds
+  combat-lock-seconds: 15
+  # Also write every hit to plugins/VioletDiscord/pvp.log (kills and toggles are always logged)
+  log-hits: false
+  # Worlds where PvP is always allowed, whatever the toggles say (e.g. an arena world)
+  always-on-worlds: []
+
+claims:
+  # Claim blocks every player gets on their first join (staff add more with /claim give <player> <blocks>)
+  starter-blocks: 500
+  # Action-bar message when walking into / out of a claim
+  enter-messages: true
+  # Discord role IDs (besides "Manage Server") allowed to press Approve/Deny in channels.claims
+  discord-staff-role-ids: []
+  # Requests from players with enough playtime are approved automatically (no staff needed)
+  auto-approve:
+    enabled: false
+    min-playtime-hours: 10
+    max-extra-blocks: 2000
+
+login:
+  # true = every verified player MUST /register a password (frozen until they do)
+  require-password: false
+  # Before /login the player is moved to the limbo spawn + blinded, so their real coordinates stay hidden.
+  # They are teleported back after /login (and also if they quit/crash while waiting).
+  hide-location: true
+  limbo-world: ""   # "" = first world
+  # On join the linked Discord user gets a DM with Allow / Not me buttons (no password needed)
+  dm-approval: true
+  # Remember a login for this many hours when it comes from the SAME IP (hashed). 0 = off.
+  # Ops and players with violetdiscord.login.always-confirm are never remembered.
+  # NOTE: players behind the same router share an IP - that is why Allow/Not me exists for everyone else.
+  session-hours: 12
+  # "Not me" locks the account for this long
+  deny-lock-minutes: 10
+  min-password-length: 4
+  # Kick if not logged in after N seconds (0 = never)
+  timeout-seconds: 120
+  max-attempts: 5
+
+events:
+  join: true
+  leave: true
+  advancements: true
+  death: true
+  server-start: true
+  server-stop: true   # a plugin cannot tell "stop" from "restart", so one message covers both
+  server-start-text: "Server started"
+  server-stop-text: "Server stopped / restarting"
+  server-start-color: "#57F287"
+  server-stop-color: "#ED4245"
+  death-color: "#99AAB5"
+  join-text: "{name} joined the server"
+  leave-text: "{name} left the server"
+  head-url: "https://mc-heads.net/avatar/{name}/32"
+  join-color: "#57F287"
+  leave-color: "#ED4245"
+  advancement-color: "#FEE75C"
+
+chat:
+  enabled: true
+  # Minecraft -> Discord
+  to-discord-format: "**{name}** » {message}"
+  # Discord -> Minecraft ({message} is always shown in white, text only)
+  from-discord-format: "&9[Discord] &f{name} &7» &f{message}"
+  # Color {name} with the member's highest colored Discord role
+  role-colors: true
+
+console:
+  enabled: true
+  accept-commands: true
+  mask-ips: true
+  # First word of commands that can never run from Discord (without slash)
+  blocked-commands: []
+
+messages:
+  discord-invite: "https://discord.gg/yourinvite"
+  kick-unverified:
+    - "&d&lDiscord Verification Required"
+    - ""
+    - "&fJoin our Discord server:"
+    - "&b{invite}"
+    - ""
+    - "&fThen open the &d#verify &fchannel and run:"
+    - "&e/verify username:{player} code:{code}"
+    - "&7(optional) add &fpassword:<secret> &7to protect your account"
+    - ""
+    - "&7Code valid for {minutes} minutes. Then join again."
+  kick-error: "&cCould not check your Discord link right now.\n&7Please try again in a moment."
+  kick-left-discord: "&cYou left the Discord server, so your link was removed.\n&7Rejoin Discord and verify again."
+  kick-login-timeout: "&cYou did not log in in time."
+  kick-login-attempts: "&cToo many wrong passwords."
+  prefix: "&d&lDiscord &8» &r"
+  register-required: "&eThis server needs a password. Use &f/register <password> <password>"
+  register-usage: "&7Usage: /register <password> <password>"
+  register-success: "&aPassword set. You are logged in!"
+  already-registered: "&7You already have a password. Use /changepass."
+  pass-mismatch: "&cThe two passwords are different."
+  pass-required-server: "&cThis server requires a password, you cannot disable it."
+  login-dm: "&eCheck your Discord DMs and press &aAllow&e to log in."
+  login-or-password: "&7Or type &f/login <password>&7."
+  login-session: "&aWelcome back! (same IP as your last login)"
+  dm-failed-password: "&cI could not DM you. Open your Discord DMs, or type &f/login <password>&c."
+  kick-dm-failed: "&cI could not DM you on Discord.\n&7Open Settings > Privacy > allow DMs from this server, then join again."
+  kick-login-denied: "&cLogin denied by the account owner."
+  kick-locked: "&cThis account is locked for {minutes} more minute(s)."
+  login-required: "&eThis account is password protected. Use &f/login <password>"
+  login-success: "&aLogged in. Welcome back!"
+  login-wrong: "&cWrong password. ({left} attempts left)"
+  already-logged-in: "&7You are already logged in."
+  login-usage: "&7Usage: /login <password>"
+  changepass-usage: "&7Usage: /changepass <new_password|off>"
+  pass-changed: "&aPassword updated."
+  pass-disabled: "&aPassword disabled. You will no longer need /login."
+  pass-short: "&cPassword must be at least {min} characters."
+  not-verified: "&cYour account is not linked to Discord."
+  must-login: "&cLog in first with /login <password>."
+  players-only: "&cOnly players can use this command."
+  reloaded: "&aConfig reloaded. (A new bot token needs a restart.)"

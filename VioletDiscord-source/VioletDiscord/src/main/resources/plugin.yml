@@ -1,0 +1,44 @@
+name: VioletDiscord
+version: '${project.version}'
+main: com.violet.discord.VioletDiscord
+api-version: '1.21'
+# Paper downloads JDA on first start (needs internet, Maven Central)
+libraries:
+  - net.dv8tion:JDA:5.3.0
+description: Discord bridge - events, live chat, remote console, Discord verification and optional in-game login.
+commands:
+  discord:
+    description: Reload the VioletDiscord config
+    usage: /discord reload
+    permission: violetdiscord.admin
+  login:
+    description: Log in with your verification password
+    usage: /login <password>
+  changepass:
+    description: Change or disable your login password
+    usage: /changepass <new_password|off>
+  register:
+    description: Set your login password
+    usage: /register <password> <password>
+  claim:
+    description: Land claims
+    usage: /claim pos1|pos2|request|list|info|delete|trust|untrust|blocks
+  pvp:
+    description: Toggle your PvP
+    usage: /pvp on|off|status [player]
+permissions:
+  violetdiscord.login.always-confirm:
+    description: Always needs Discord/password confirmation, never a remembered login
+    default: false
+  violetdiscord.pvp.admin:
+    description: Read the PvP log (/pvp log)
+    default: op
+  violetdiscord.claim.admin:
+    description: Give claim blocks, review/approve/deny claim requests
+    default: op
+  violetdiscord.claim.bypass:
+    description: Build inside other players' claims
+    default: op
+  violetdiscord.admin:
+    description: Reload the plugin config
+    default: op
