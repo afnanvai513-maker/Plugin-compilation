@@ -1,0 +1,15 @@
+name: KillFXShop
+version: '${version}'
+main: com.violet.killfxshop.KillFXShop
+api-version: '26.3'
+softdepend: [KillFX]
+description: Coins, shop, crates, season pass, daily tasks and trades for KillFX effects. Unlocks items in KillFX-Effects with console commands.
+authors: [Violet]
+commands:
+  fxshop:
+    description: Effect shop, coins, gifts, crates, pass, daily tasks, trades
+    usage: /fxshop [coins|gift|daily|pass|crate|trade|bundle|event]
+permissions:
+  killfxshop.admin:
+    description: Give coins, edit the catalog, run sales and events.
+    default: op

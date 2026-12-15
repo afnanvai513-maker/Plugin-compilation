@@ -1,0 +1,296 @@
+worlds: ['*']
+boss-types: [ENDER_DRAGON, WITHER, WARDEN, ELDER_GUARDIAN, RAVAGER]
+effects-plugin:
+  give-command: "fx give {player} {id}"
+  equip-command: "fx {id} {player}"
+  preview-command: "fx preview {player} {id}"
+  menu-command: "fx"
+shop:
+  currency-name: "Violet Coins"
+  free-currency-name: "Free Coins"
+  giveaway-text: "This one is a giveaway prize: you cannot buy it. Watch for events and giveaways!"
+  common-free-for-buyers: true
+  topup-text: "Get coins on our store, then spend them here. Effects you buy are yours forever."
+  rarities:
+    common:
+      color: "<white>"
+      price: 100
+      currency: free
+    rare:
+      color: "<aqua>"
+      price: 300
+      currency: free
+    unique:
+      color: "<green>"
+      price: 600
+      currency: premium
+    epic:
+      color: "<light_purple>"
+      price: 1000
+      currency: premium
+    violet:
+      color: "<dark_purple>"
+      price: 1500
+      currency: premium
+    legendary:
+      color: "<gold>"
+      price: 2500
+      currency: giveaway
+gift:
+  enabled: true
+  confirm: true
+  price-multiplier: 1.0
+  allow-free-coins: false
+daily:
+  enabled: true
+  timezone: ""
+  max-free-coins: 50
+  login-reward:
+    auto-claim: true
+    coins: 10
+    streak-bonus: 2
+    streak-max: 7
+    xp: 15
+  all-tasks-bonus: 15
+  all-tasks-xp: 40
+  tasks:
+    kill-mobs:
+      type: KILL_MOBS
+      amount: 80
+      reward: 8
+      xp: 20
+    shoot-arrows:
+      type: SHOOT_ARROWS
+      amount: 50
+      reward: 6
+      xp: 15
+    play-time:
+      type: PLAYTIME
+      amount: 60
+      reward: 8
+      xp: 20
+    glide:
+      type: GLIDE_SECONDS
+      amount: 120
+      reward: 5
+      xp: 15
+  farm:
+    hostile-only: true
+    min-mob-age-seconds: 10
+    max-kills-per-5min: 20
+    same-spot-radius: 8
+    same-spot-max: 12
+    afk-seconds: 60
+    ignore-types: [SILVERFISH, ENDERMITE, SLIME, MAGMA_CUBE, BAT, VEX, ZOMBIFIED_PIGLIN, PHANTOM]
+    ignore-spawn-reasons: [SPAWNER, SPAWNER_EGG, DISPENSE_EGG, EGG, BREEDING, SLIME_SPLIT, CUSTOM, COMMAND, TRIAL_SPAWNER, NETHER_PORTAL, BUILD_SNOWMAN, BUILD_IRONGOLEM, BUILD_WITHER, CURED, INFECTION, DROWNED, VILLAGE_DEFENSE]
+weekly:
+  enabled: true
+  max-free-coins: 300
+  all-tasks-bonus: 60
+  all-tasks-xp: 150
+  tasks:
+    w-kill-mobs:
+      type: KILL_MOBS
+      amount: 600
+      reward: 40
+      xp: 80
+    w-arrows:
+      type: SHOOT_ARROWS
+      amount: 300
+      reward: 30
+      xp: 60
+    w-playtime:
+      type: PLAYTIME
+      amount: 420
+      reward: 40
+      xp: 80
+    w-glide:
+      type: GLIDE_SECONDS
+      amount: 900
+      reward: 30
+      xp: 60
+    w-bosses:
+      type: KILL_BOSSES
+      amount: 3
+      reward: 60
+      xp: 120
+pass:
+  enabled: true
+  id: s1
+  name: "Season 1"
+  start: ""
+  days: 40
+  grace-days: 7
+  max-level: 40
+  xp-per-level: 100
+  premium-price: 1500
+  default:
+    free:
+      coins: 8
+    premium:
+      coins: 20
+  levels:
+    5:
+      free: {free-spins: 1}
+      premium: {pcoins: 40}
+    10:
+      free: {coins: 40}
+      premium: {effect: s1wings}
+    15:
+      free: {free-spins: 2}
+      premium: {whale-spins: 1}
+    20:
+      free: {effect: s1halo}
+      premium: {pcoins: 100}
+    25:
+      free: {coins: 60}
+      premium: {whale-spins: 2}
+    30:
+      free: {free-spins: 3}
+      premium: {effect: s1crown}
+    35:
+      free: {coins: 80}
+      premium: {pcoins: 150}
+    40:
+      free: {effect: s1vet}
+      premium: {effect: s1titan, whale-spins: 3}
+crates:
+  enabled: true
+  broadcast-rarities: [violet, legendary]
+  duplicate-refund-percent: 25
+  free:
+    name: "Free Crate"
+    tag: "F2P"
+    currency: free
+    price: 150
+    multi: 10
+    multi-price: 1350
+    pity:
+      rare: 12
+    weights:
+      coins: 50
+      common: 36
+      rare: 14
+    coin-prizes:
+      "20": 50
+      "50": 30
+      "100": 15
+      "250": 5
+  whale:
+    name: "Premium Crate"
+    tag: "Premium"
+    currency: premium
+    price: 100
+    multi: 10
+    multi-price: 900
+    include-giveaway: true
+    pity:
+      epic: 10
+      legendary: 90
+    weights:
+      unique: 60
+      epic: 28
+      violet: 10
+      legendary: 2
+trade:
+  enabled: true
+  blocked-rarities: [legendary]
+sales: {}
+bundles: {}
+events:
+  winter:
+    name: "Winter Festival"
+    duration-hours: 336
+    until: 0
+    items:
+      winterhalo:
+        currency: premium
+        price: 300
+      frostwings:
+        currency: premium
+        price: 500
+      blizzard:
+        currency: premium
+        price: 600
+      wintermsg:
+        currency: free
+        price: 400
+catalog:
+  frostring: {cat: fx, rarity: common, info: ring snowflake}
+  soulwings: {cat: fx, rarity: rare, info: wings soul_fire_flame}
+  violetwings: {cat: fx, rarity: epic, info: wings dust}
+  goldhalo: {cat: fx, rarity: rare, info: halo dust}
+  sakura: {cat: fx, rarity: common, info: cloud cherry_leaves}
+  toxichelix: {cat: fx, rarity: common, info: helix dust}
+  enderorbit: {cat: fx, rarity: rare, info: orbit portal}
+  starlight: {cat: fx, rarity: common, info: aura end_rod}
+  bloodsteps: {cat: fx, rarity: unique, info: trail dust}
+  icesteps: {cat: fx, rarity: common, info: trail snowflake}
+  lightning: {cat: fx, rarity: legendary, info: spark electric_spark}
+  eyeball: {cat: fx, rarity: epic, info: eye dust}
+  emberhalo: {cat: fx, rarity: common, info: halo flame}
+  heartcloud: {cat: fx, rarity: common, info: cloud heart}
+  stormorbit: {cat: fx, rarity: rare, info: orbit electric_spark}
+  lovespiral: {cat: fx, rarity: rare, info: spiral heart}
+  ghostaura: {cat: fx, rarity: unique, info: aura soul}
+  cherrywings: {cat: fx, rarity: unique, info: wings cherry_leaves}
+  dragonwings: {cat: fx, rarity: epic, info: wings dust}
+  firestorm: {cat: fx, rarity: epic, info: tornado flame}
+  violetcrown: {cat: fx, rarity: violet, info: crown dust}
+  voidspiral: {cat: fx, rarity: violet, info: spiral portal}
+  amethystpillar: {cat: fx, rarity: violet, info: pillar dust}
+  godcrown: {cat: fx, rarity: legendary, info: crown dust}
+  celestialhalo: {cat: fx, rarity: legendary, info: halo end_rod}
+  emeraldorbit: {cat: item, rarity: common, info: emerald}
+  totemring: {cat: item, rarity: rare, info: totem_of_undying}
+  heartorbit: {cat: item, rarity: unique, info: heart_of_the_sea}
+  halostars: {cat: item, rarity: epic, info: nether_star}
+  bladestorm: {cat: item, rarity: violet, info: best_sword}
+  tridentstorm: {cat: item, rarity: legendary, info: trident}
+  quartzpath: {cat: path, rarity: common, info: quartz_block}
+  lapispath: {cat: path, rarity: rare, info: lapis_block}
+  emeraldpath: {cat: path, rarity: unique, info: emerald_block}
+  amethystpath: {cat: path, rarity: epic, info: amethyst_block}
+  cryingpath: {cat: path, rarity: violet, info: crying_obsidian}
+  diamondpath: {cat: path, rarity: legendary, info: diamond_block}
+  pearltrail: {cat: arrow, rarity: rare, info: portal ender_pearl}
+  tridenttrail: {cat: arrow, rarity: rare, info: dripping_water trident}
+  snowtrail: {cat: arrow, rarity: common, info: snowflake snowball/egg}
+  stormtrail: {cat: arrow, rarity: legendary, info: dust all}
+  voidarrow: {cat: arrow, rarity: violet, info: dust arrow/ender_pearl}
+  flamearrow: {cat: arrow, rarity: common, info: flame}
+  hearttrail: {cat: arrow, rarity: rare, info: heart}
+  soularrow: {cat: arrow, rarity: rare, info: soul_fire_flame}
+  endarrow: {cat: arrow, rarity: unique, info: end_rod}
+  violetarrow: {cat: arrow, rarity: epic, info: dust}
+  rainbowarrow: {cat: arrow, rarity: legendary, info: dust}
+  cloudwake: {cat: elytra, rarity: common, info: cloud}
+  flamejet: {cat: elytra, rarity: rare, info: flame}
+  stardust: {cat: elytra, rarity: unique, info: end_rod}
+  voidwings: {cat: elytra, rarity: epic, info: dust}
+  rainbowwake: {cat: elytra, rarity: legendary, info: dust}
+  amethystwake: {cat: elytra, rarity: violet, info: dust}
+  twister: {cat: kill, rarity: rare, info: tornado cloud}
+  fireburst: {cat: kill, rarity: unique, info: firework dust}
+  soulascend: {cat: kill, rarity: epic, info: soulrise soul}
+  shockring: {cat: kill, rarity: common, info: shockwave crit}
+  risinghelix: {cat: kill, rarity: violet, info: helixrise dust}
+  crownfall: {cat: kill, rarity: legendary, info: firework dust}
+  welcomeburst: {cat: join, rarity: common, info: burst end_rod}
+  joinfirework: {cat: join, rarity: rare, info: firework dust}
+  soulgate: {cat: join, rarity: epic, info: soulrise soul_fire_flame}
+  emberentry: {cat: join, rarity: unique, info: tornado flame}
+  voidentry: {cat: join, rarity: violet, info: helixrise portal}
+  kingsentry: {cat: join, rarity: legendary, info: firework dust}
+  classic: {cat: joinmsg, rarity: common, info: '[+] you'}
+  royal: {cat: joinmsg, rarity: rare, info: "\u265B you has entered the realm!"}
+  legend: {cat: joinmsg, rarity: legendary, info: "\u2726 The legend you has arrived \u2726"}
+  cyber: {cat: joinmsg, rarity: unique, info: "[\u25B6] you connected"}
+  voidwalker: {cat: joinmsg, rarity: epic, info: "\u2727 you materialized from the void \u2727"}
+  shadow: {cat: joinmsg, rarity: violet, info: "\u263E you emerges from the shadows \u263D"}
+  sunny: {cat: namecolor, rarity: common, info: '#FFD54F'}
+  oceanblue: {cat: namecolor, rarity: rare, info: '#29B6F6'}
+  sunset: {cat: namecolor, rarity: unique, info: '#FF9966>#FF5E62'}
+  aurora: {cat: namecolor, rarity: epic, info: '#00F5A0>#00D9F5'}
+  nebula: {cat: namecolor, rarity: violet, info: '#9B30FF>#FF69B4'}
+  goldrush: {cat: namecolor, rarity: legendary, info: '#FFD700>#FFF2A8'}
