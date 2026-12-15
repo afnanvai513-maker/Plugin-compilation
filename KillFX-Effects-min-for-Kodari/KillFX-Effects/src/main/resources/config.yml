@@ -1,0 +1,387 @@
+worlds: ['*']
+anti-lag:
+  per-player-cooldown-ms: 250
+  max-effects-per-second: 25
+  farm-protection-kills: 8
+skip:
+  tamed-pets: true
+  baby-mobs: false
+  armor-stands: true
+  types: [SLIME, MAGMA_CUBE, SILVERFISH, ENDERMITE, VEX, BAT]
+boss-types: [ENDER_DRAGON, WITHER, WARDEN, ELDER_GUARDIAN, RAVAGER]
+tiers:
+  tiny:
+    max-health: 8
+    effects:
+      - { particle: CRIT, shape: burst, count: 8, spread: 0.25, speed: 0.05 }
+    sound: { id: "entity.experience_orb.pickup", volume: 0.5, pitch: 1.8 }
+    lightning: false
+  small:
+    max-health: 24
+    effects:
+      - { particle: CRIT, shape: burst, count: 18, spread: 0.4, speed: 0.1 }
+      - { particle: POOF, shape: burst, count: 6, spread: 0.3, speed: 0.02 }
+    sound: { id: "entity.player.levelup", volume: 0.4, pitch: 1.6 }
+    lightning: false
+  medium:
+    max-health: 60
+    effects:
+      - { particle: FLAME, shape: burst, count: 25, spread: 0.5, speed: 0.08 }
+      - { particle: CRIT, shape: ring, count: 24, radius: 1.2, speed: 0.02 }
+    sound: { id: "entity.generic.explode", volume: 0.35, pitch: 1.6 }
+    lightning: false
+  large:
+    max-health: 150
+    effects:
+      - { particle: SOUL_FIRE_FLAME, shape: burst, count: 40, spread: 0.7, speed: 0.1 }
+      - { particle: FIREWORK, shape: ring, count: 40, radius: 2.0, speed: 0.05 }
+      - { particle: END_ROD, shape: column, count: 25, height: 3.0, speed: 0.02 }
+    sound: { id: "entity.firework_rocket.large_blast", volume: 0.8, pitch: 1.0 }
+    lightning: false
+  boss:
+    max-health: 100000
+    effects:
+      - { particle: TOTEM_OF_UNDYING, shape: burst, count: 120, spread: 1.2, speed: 0.6 }
+      - { particle: EXPLOSION_EMITTER, shape: burst, count: 3, spread: 1.5, speed: 0.0 }
+      - { particle: END_ROD, shape: column, count: 80, height: 8.0, speed: 0.05 }
+      - { particle: FIREWORK, shape: ring, count: 90, radius: 4.0, speed: 0.1 }
+    sound: { id: "entity.ender_dragon.death", volume: 0.7, pitch: 1.4 }
+    lightning: true
+player-kill:
+  effects:
+    - { particle: TOTEM_OF_UNDYING, shape: burst, count: 100, spread: 1.0, speed: 0.5 }
+    - { particle: SOUL, shape: column, count: 60, height: 6.0, speed: 0.05 }
+    - { particle: FIREWORK, shape: ring, count: 70, radius: 3.0, speed: 0.1 }
+  sound: { id: "entity.wither.spawn", volume: 0.6, pitch: 1.5 }
+  lightning: true
+emotes:
+  enabled: true
+  seconds: 4
+  death: "cry"
+  player-kill: "dealwithit"
+  boss-kill: "cool"
+  equip-command: "uc toggle emotes {emote} {player}"
+  clear-command: "uc clear {player} emotes"
+messages:
+  on: "<green>Kill effects ON."
+  off: "<gray>Kill effects OFF. You will not see them."
+  reloaded: "<green>KillFX reloaded."
+  usage: "<yellow>/killfx <on|off>"
+effects:
+  frostring:
+    shape: ring
+    particle: SNOWFLAKE
+  soulwings:
+    shape: wings
+    particle: SOUL_FIRE_FLAME
+  violetwings:
+    shape: wings
+    particle: DUST
+    color: "#9B30FF"
+  goldhalo:
+    shape: halo
+    particle: DUST
+    color: "#FFD700"
+  sakura:
+    shape: cloud
+    particle: CHERRY_LEAVES
+  toxichelix:
+    shape: helix
+    particle: DUST
+    color: "#39FF14"
+  enderorbit:
+    shape: orbit
+    particle: PORTAL
+  starlight:
+    shape: aura
+    particle: END_ROD
+  bloodsteps:
+    shape: trail
+    particle: DUST
+    color: "#B00000"
+  icesteps:
+    shape: trail
+    particle: SNOWFLAKE
+  lightning:
+    shape: spark
+    particle: ELECTRIC_SPARK
+  eyeball:
+    shape: eye
+    particle: DUST
+  emberhalo:
+    shape: halo
+    particle: FLAME
+  heartcloud:
+    shape: cloud
+    particle: HEART
+  stormorbit:
+    shape: orbit
+    particle: ELECTRIC_SPARK
+  lovespiral:
+    shape: spiral
+    particle: HEART
+  ghostaura:
+    shape: aura
+    particle: SOUL
+  cherrywings:
+    shape: wings
+    particle: CHERRY_LEAVES
+  dragonwings:
+    shape: wings
+    particle: DUST
+    color: "#6A0DAD"
+  firestorm:
+    shape: tornado
+    particle: FLAME
+  violetcrown:
+    shape: crown
+    particle: DUST
+    color: "#9B30FF"
+  voidspiral:
+    shape: spiral
+    particle: PORTAL
+  amethystpillar:
+    shape: pillar
+    particle: DUST
+    color: "#B66DFF"
+  godcrown:
+    shape: crown
+    particle: DUST
+    color: "#FFD700"
+  celestialhalo:
+    shape: halo
+    particle: END_ROD
+  s1halo:
+    shape: halo
+    particle: DUST
+    color: "#7DF9FF"
+  s1wings:
+    shape: wings
+    particle: DUST
+    color: "#FF69B4"
+  s1crown:
+    shape: crown
+    particle: END_ROD
+  winterhalo:
+    shape: halo
+    particle: SNOWFLAKE
+  frostwings:
+    shape: wings
+    particle: DUST
+    color: "#BFEFFF"
+arrowtrails:
+  pearltrail:
+    particle: PORTAL
+    projectiles: [ENDER_PEARL]
+  tridenttrail:
+    particle: DRIPPING_WATER
+    projectiles: [TRIDENT]
+  snowtrail:
+    particle: SNOWFLAKE
+    projectiles: [SNOWBALL, EGG]
+  stormtrail:
+    particle: DUST
+    colors: ["#00E5FF", "#FFFFFF", "#7B2FFF"]
+    projectiles: [ALL]
+  voidarrow:
+    particle: DUST
+    colors: ["#4B0082:3", "#000000:1"]
+    projectiles: [ARROW, ENDER_PEARL]
+  flamearrow:
+    particle: FLAME
+  hearttrail:
+    particle: HEART
+  soularrow:
+    particle: SOUL_FIRE_FLAME
+  endarrow:
+    particle: END_ROD
+  violetarrow:
+    particle: DUST
+    colors: ["#9B30FF"]
+  rainbowarrow:
+    particle: DUST
+    colors: ["#FF0000", "#FF8800", "#FFEE00", "#00DD44", "#0088FF", "#9B30FF"]
+elytratrails:
+  cloudwake:
+    particle: CLOUD
+  flamejet:
+    particle: FLAME
+  stardust:
+    particle: END_ROD
+  voidwings:
+    particle: DUST
+    colors: ["#9B30FF:3", "#000000:1"]
+  rainbowwake:
+    particle: DUST
+    colors: ["#FF0000", "#FF8800", "#FFEE00", "#00DD44", "#0088FF", "#9B30FF"]
+  amethystwake:
+    particle: DUST
+    colors: ["#B66DFF:3", "#FF69B4:1"]
+  s1comet:
+    particle: END_ROD
+killeffects:
+  twister:
+    style: tornado
+    particle: CLOUD
+  fireburst:
+    style: firework
+    particle: DUST
+    colors: ["#FF3B3B", "#FFD700", "#3BA7FF"]
+  soulascend:
+    style: soulrise
+    particle: SOUL
+  shockring:
+    style: shockwave
+    particle: CRIT
+  risinghelix:
+    style: helixrise
+    particle: DUST
+    colors: ["#9B30FF", "#FF69B4"]
+  crownfall:
+    style: firework
+    particle: DUST
+    colors: ["#FFD700", "#FFFFFF"]
+    scale: 1.4
+    sound:
+      id: ui.toast.challenge_complete
+      volume: 0.6
+      pitch: 1.2
+  s1titan:
+    style: shockwave
+    particle: DUST
+    colors: ["#7DF9FF", "#FFFFFF"]
+    scale: 1.3
+  blizzard:
+    style: tornado
+    particle: SNOWFLAKE
+joineffects:
+  welcomeburst:
+    style: burst
+    particle: END_ROD
+  joinfirework:
+    style: firework
+    particle: DUST
+    colors: ["#FFD700", "#FFFFFF"]
+  soulgate:
+    style: soulrise
+    particle: SOUL_FIRE_FLAME
+  emberentry:
+    style: tornado
+    particle: FLAME
+  voidentry:
+    style: helixrise
+    particle: PORTAL
+  kingsentry:
+    style: firework
+    particle: DUST
+    colors: ["#FFD700", "#FFFFFF"]
+    scale: 1.6
+joinmessages:
+  classic:
+    text: "<gray>[<green>+<gray>] <white>{player}"
+  royal:
+    text: "<gold>♛ <yellow>{player} <gold>has entered the realm!"
+  legend:
+    text: "<gradient:#ff69b4:#9b30ff>✦ The legend {player} has arrived ✦</gradient>"
+  cyber:
+    text: "<green>[<white>▶<green>] <white>{player} <green>connected"
+  voidwalker:
+    text: "<light_purple>✧ {player} <gray>materialized from the void ✧"
+  shadow:
+    text: "<dark_purple>☾ <#b66dff>{player} <dark_purple>emerges from the shadows ☽"
+  s1vet:
+    text: "<aqua>★ <white>Season 1 veteran <aqua>{player} <white>is here"
+  wintermsg:
+    text: "<aqua>❄ <white>{player} <aqua>blew in with the snow ❄"
+join:
+  default-message: ""
+  default-effect: ""
+thunder-sound: true
+namecolor:
+  set-command: "lp user {player} meta set namecolor {value}"
+  unset-command: "lp user {player} meta unset namecolor"
+  solid-format: "<{c1}>"
+  gradient-format: "<gradient:{c1}:{c2}>"
+namecolors:
+  sunny:
+    colors: ["#FFD54F"]
+  oceanblue:
+    colors: ["#29B6F6"]
+  sunset:
+    colors: ["#FF9966", "#FF5E62"]
+  aurora:
+    colors: ["#00F5A0", "#00D9F5"]
+  nebula:
+    colors: ["#9B30FF", "#FF69B4"]
+  goldrush:
+    colors: ["#FFD700", "#FFF2A8"]
+lightning:
+  interval-seconds: 6
+  min-distance: 2
+  max-distance: 6
+shapes: {}
+floaters:
+  emeraldorbit:
+    item: EMERALD
+    count: 6
+    scale: 0.3
+    speed: 2.0
+  totemring:
+    item: TOTEM_OF_UNDYING
+    count: 3
+    scale: 0.5
+    spin: 120
+  heartorbit:
+    item: HEART_OF_THE_SEA
+    count: 4
+    scale: 0.4
+    spin: 90
+  halostars:
+    item: NETHER_STAR
+    count: 5
+    scale: 0.4
+    spin: 180
+    x: "cos(a)*0.7"
+    y: "2.3+sin(time*3+i)*0.15"
+    z: "sin(a)*0.7"
+  bladestorm:
+    item: BEST_SWORD
+    count: 4
+    scale: 0.8
+    roll: -135
+    speed: 2.4
+    strike: true
+  tridentstorm:
+    item: TRIDENT
+    count: 3
+    scale: 0.7
+    speed: 3.0
+    strike: true
+paths:
+  quartzpath:
+    block: QUARTZ_BLOCK
+  lapispath:
+    block: LAPIS_BLOCK
+  emeraldpath:
+    block: EMERALD_BLOCK
+  amethystpath:
+    block: AMETHYST_BLOCK
+  cryingpath:
+    block: CRYING_OBSIDIAN
+  diamondpath:
+    block: DIAMOND_BLOCK
+    fade-seconds: 1.4
+emoji-seconds: 2.5
+emojis:
+  cry: "😢"
+  happy: "😄"
+  laugh: "😂"
+  cool: "😎"
+  love: "❤"
+  angry: "😠"
+  skull: "💀"
+  fire: "🔥"
+emoji-triggers:
+  death: cry
+  player-kill: laugh
+  boss-kill: cool

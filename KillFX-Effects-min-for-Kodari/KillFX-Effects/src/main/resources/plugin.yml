@@ -1,0 +1,21 @@
+name: KillFX
+version: '${version}'
+main: com.violet.killfx.KillFX
+api-version: '26.3'
+softdepend: [UltraCosmetics]
+description: Part 1 of KillFX (effects only). Kill effects. Small mob = small effect, boss or player = huge effect. Visual only, no damage.
+authors: [Violet]
+commands:
+  fx:
+    description: Wear a particle effect
+  killfx:
+    description: Turn your kill effects on or off.
+    usage: /killfx <on|off|reload>
+    permission: killfx.use
+permissions:
+  killfx.use:
+    description: Use kill effects and KillFX emotes. Give this to buyers.
+    default: op
+  killfx.admin:
+    description: Reload KillFX.
+    default: op
