@@ -1,0 +1,32 @@
+# YouTube Data API v3 key (Google Cloud Console -> APIs -> YouTube Data API v3 -> Credentials)
+youtube-api-key: "PASTE_YOUR_KEY_HERE"
+
+# Join korle browser connected na thakle clickable link dekhabe
+join-hint: true
+
+web:
+  bind-address: "0.0.0.0"
+  port: 8765
+  # Players er browser ei address e connect korbe. Server er public IP/domain dao.
+  # Port ta firewall/hosting panel e open korte hobe.
+  public-url: "http://YOUR_SERVER_IP:8765"
+
+search:
+  # true hole /music search e chest GUI khole (50 ta porjonto result). false hole chat e dekhay.
+  gui: true
+  results: 5
+  cooldown-seconds: 3
+  # true hole shudhu Music category er video ashbe
+  music-category-only: true
+  cache-minutes: 15
+
+queue:
+  max-size: 50
+  max-track-minutes: 20
+
+share:
+  # Keu music shuru korle (share.view permission thakle) shobar chat e "X is listening... join him" dekhabe
+  announce: true
+  # Je player onner session e join korse, se ki host er queue te gaan add korte parbe?
+  listeners-can-add: false
+  max-listeners: 10
