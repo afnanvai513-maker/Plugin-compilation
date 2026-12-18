@@ -1,0 +1,22 @@
+name: YTMusic
+version: "1.0.0"
+main: com.example.ytmusic.MusicPlugin
+api-version: "26.1"
+description: "In-game YouTube music search with a personal browser player and shareable sessions"
+
+commands:
+  music:
+    description: "YouTube music player"
+    aliases: [yt, ytm]
+    usage: "/music <link|search|add|pause|resume|skip|stop|queue|who|view|join|leave>"
+
+permissions:
+  ytmusic.use:
+    description: "Use your own personal music player"
+    default: true
+  ytmusic.share.view:
+    description: "(Premium) Other players can see what YOU are listening to"
+    default: false
+  ytmusic.share.listen:
+    description: "(Premium) Other players can join YOUR session and listen together"
+    default: false

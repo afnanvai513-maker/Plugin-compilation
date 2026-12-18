@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Minecraft Music</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --text:#eceff4; --muted:#8b93a3; --accent:#7c5cff; --ok:#3ddc84; --bad:#ff5c6c; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; padding:16px; }
+  .card { width:100%; max-width:520px; background:var(--card); border-radius:16px; padding:20px; position:relative; }
+  .top { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:13px; margin-bottom:12px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--bad); }
+  .dot.on { background:var(--ok); }
+  h1 { font-size:20px; margin:0 0 4px; word-break:break-word; }
+  #sub { color:var(--muted); font-size:14px; min-height:20px; margin-bottom:14px; }
+  .video { position:relative; width:100%; aspect-ratio:16/9; min-height:200px; background:#000; border-radius:10px; overflow:hidden; }
+  .video iframe { position:absolute; inset:0; width:100%; height:100%; }
+  .vol { display:flex; align-items:center; gap:10px; margin-top:16px; color:var(--muted); font-size:14px; }
+  .vol input { flex:1; accent-color:var(--accent); }
+  #gate { position:absolute; inset:0; background:rgba(15,17,21,.92); border-radius:16px; display:flex;
+          flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; padding:20px; z-index:5; }
+  #gate button { background:var(--accent); color:#fff; border:0; border-radius:12px; padding:14px 32px; font-size:17px; cursor:pointer; }
+  #gate p { margin:0; color:var(--muted); font-size:14px; }
+  /* auto=1 (client mod): pura page click-able invisible gate, iframe e click jay na */
+  body.auto #gate { position:fixed; inset:0; opacity:0; border-radius:0; }
+  body.auto .video iframe { pointer-events:none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top"><span class="dot" id="dot"></span><span id="conn">Connecting...</span></div>
+  <h1 id="title">Nothing playing</h1>
+  <div id="sub"></div>
+  <div class="video"><div id="yt"></div></div>
+  <div class="vol"><span>Volume</span><input id="vol" type="range" min="0" max="100" value="80"></div>
+
+  <div id="gate">
+    <button id="start">▶ Start</button>
+    <p>Browser needs one click before it can play audio.<br>Keep this tab open while you play Minecraft.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var token = qs.get('t');
+  if (qs.get('auto') === '1') document.body.classList.add('auto');
+  function $(id) { return document.getElementById(id); }
+
+  if (!token) {
+    $('title').textContent = 'Invalid link';
+    $('sub').textContent = 'Use /music link in the game to get your personal link.';
+    $('gate').style.display = 'none';
+    return;
+  }
+
+  var player = null, apiReady = false, unlocked = false, state = null, current = null;
+  var vol = 80;
+  try { var saved = localStorage.getItem('ytmusic.vol'); if (saved !== null) vol = parseInt(saved, 10) || 80; } catch (e) {}
+  $('vol').value = vol;
+
+  $('vol').addEventListener('input', function (e) {
+    vol = parseInt(e.target.value, 10);
+    if (apiReady) player.setVolume(vol);
+    try { localStorage.setItem('ytmusic.vol', String(vol)); } catch (err) {}
+  });
+
+  $('gate').addEventListener('click', function () {
+    unlocked = true;
+    $('gate').style.display = 'none';
+    apply();
+  });
+
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player('yt', {
+      width: '100%', height: '100%',
+      playerVars: { autoplay: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0, modestbranding: 1 },
+      events: {
+        onReady: function () { apiReady = true; player.setVolume(vol); apply(); },
+        onStateChange: function (e) { if (e.data === YT.PlayerState.ENDED) current = null; },
+        onError: function (e) {
+          var hints = { 2: 'invalid video id', 5: 'player error', 100: 'video not found/private',
+                        101: 'owner blocked embedding', 150: 'owner blocked embedding',
+                        153: 'referrer missing (page config)' };
+          $('sub').textContent = 'Could not play (error ' + e.data + (hints[e.data] ? ': ' + hints[e.data] : '') + ').';
+          current = null;
+        }
+      }
+    });
+  };
+  var tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+
+  function render() {
+    if (state && state.videoId) {
+      $('title').textContent = state.title || 'Playing';
+      var sub = state.channel || '';
+      if (state.host) sub += (sub ? ' · ' : '') + 'Session: ' + state.host;
+      $('sub').textContent = sub + (state.playing ? '' : ' · paused');
+    } else {
+      $('title').textContent = 'Nothing playing';
+      $('sub').textContent = state && state.host ? 'Session: ' + state.host : '';
+    }
+  }
+
+  function apply() {
+    if (!apiReady || !unlocked || !state) return;
+    var s = state;
+    if (!s.videoId) {
+      if (current) player.stopVideo();
+      current = null;
+      return;
+    }
+    var pos = (s.positionMs || 0) / 1000;
+    if (current !== s.videoId) {
+      current = s.videoId;
+      if (s.playing) player.loadVideoById({ videoId: s.videoId, startSeconds: pos });
+      else player.cueVideoById({ videoId: s.videoId, startSeconds: pos });
+    } else {
+      if (Math.abs(player.getCurrentTime() - pos) > 3) player.seekTo(pos, true);
+      if (s.playing) player.playVideo(); else player.pauseVideo();
+    }
+  }
+
+  var es = new EventSource('/events?t=' + encodeURIComponent(token));
+  es.onopen = function () { $('dot').className = 'dot on'; $('conn').textContent = 'Connected to server'; };
+  es.onerror = function () { $('dot').className = 'dot'; $('conn').textContent = 'Reconnecting...'; };
+  es.onmessage = function (e) {
+    try { state = JSON.parse(e.data); } catch (err) { return; }
+    render();
+    apply();
+  };
+})();
+</script>
+</body>
+</html>
