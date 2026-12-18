@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "ytmusic-client",
+  "version": "${version}",
+  "name": "YTMusic Client",
+  "description": "Plays your YTMusic server player in a hidden in-game browser. No tab, no click.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.example.ytmusicclient.YTMusicClient"
+    ]
+  },
+  "depends": {
+    "minecraft": ">=26.3",
+    "fabric-api": "*",
+    "mcef-modern": "*"
+  }
+}
