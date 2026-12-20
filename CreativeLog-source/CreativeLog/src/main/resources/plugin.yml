@@ -1,0 +1,13 @@
+name: CreativeLog
+version: 1.0.0
+main: com.creativelog.CreativeLog
+api-version: '26.1'
+description: Logs creative mode activity and all player commands
+commands:
+  clog:
+    description: CreativeLog admin command
+    usage: /clog <view|search|list|purge|confirm|cancel|reload>
+    permission: creativelog.admin
+permissions:
+  creativelog.admin:
+    default: op

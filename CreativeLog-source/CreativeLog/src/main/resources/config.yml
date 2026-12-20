@@ -1,0 +1,26 @@
+# CreativeLog config
+
+timezone: Asia/Dhaka
+
+# Eto din er purano log thakle admin ke jani dibe (kichu delete hobe na, /clog purge diye tumi onumoti dile tobei)
+retention-days: 30
+
+discord:
+  enabled: true
+  # Discord channel > Edit > Integrations > Webhooks > Copy URL
+  webhook-url: ""
+  log-commands: true
+  log-creative: true
+
+# Ei command gular argument (password) log/Discord e jabe na, shudhu "/login ***" thakbe
+hidden-commands:
+  - login
+  - l
+  - register
+  - reg
+  - changepassword
+  - changepass
+  - cp
+  - unregister
+  - password
+  - passwd
