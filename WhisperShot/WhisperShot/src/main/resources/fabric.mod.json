@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "whispershot",
+  "version": "0.1.0",
+  "name": "WhisperShot",
+  "environment": "client",
+  "entrypoints": { "client": ["me.whispershot.WhisperShot"] },
+  "depends": { "fabricloader": ">=0.19.5", "minecraft": "26.3", "fabric-api": "*", "java": ">=25" }
+}
