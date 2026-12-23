@@ -1,0 +1,14 @@
+name: AutoBackup
+version: 1.0.0
+main: me.autobackup.AutoBackupPlugin
+api-version: '1.21'
+load: STARTUP
+softdepend: [WorldEdit]
+commands:
+  backup:
+    description: Backup and restore
+    usage: "/backup now|list|restore <file> <world|all> confirm|region <file> <world> <x> <z> confirm|cancel|pos1|pos2|area <file>|undo"
+    permission: autobackup.admin
+permissions:
+  autobackup.admin:
+    default: op

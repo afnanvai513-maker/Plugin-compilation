@@ -1,0 +1,10 @@
+interval-minutes: 60
+worlds: [world, world_nether, world_the_end]
+# plugins folder may contain passwords and tokens
+include-plugins: false
+backup-folder: backups
+min-free-gb: 5
+smart-skip: true
+keep-daily-days: 7
+keep-weekly-weeks: 8
+discord-webhook: ""
