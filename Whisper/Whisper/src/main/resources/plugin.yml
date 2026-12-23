@@ -1,0 +1,13 @@
+name: Whisper
+version: 0.3.0
+main: me.whisper.Whisper
+api-version: '26.3'
+depend: [LuckPerms]
+commands:
+  chat:
+    usage: "/chat | msg <player> | create <name> | invite <player> | join <name> | group <name> | quit <name> | mute | focus | image <link> | leave"
+  msg:
+    usage: "/msg <player> <message>"
+permissions:
+  whisper.admin:
+    default: op
