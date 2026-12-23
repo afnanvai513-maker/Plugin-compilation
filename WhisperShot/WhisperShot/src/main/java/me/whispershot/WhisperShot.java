@@ -12,7 +12,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Util;
 
 import javax.imageio.IIOImage;
 import javax.imageio.ImageIO;
@@ -74,9 +73,24 @@ public class WhisperShot implements ClientModInitializer {
             return 0;
         }
         previewed = Arrays.stream(files).max(Comparator.comparingLong(File::lastModified)).get();
-        Util.getPlatform().openUri(previewed.toURI());
+        open(previewed);
         say(source, previewed.getName() + " selected. Type /shot send to share it.");
         return 1;
+    }
+
+    // opens the image with the computer's default viewer, without a shell
+    private static void open(File file) {
+        String os = System.getProperty("os.name").toLowerCase();
+        String path = file.getAbsolutePath();
+        ProcessBuilder command = os.contains("win")
+                ? new ProcessBuilder("rundll32", "url.dll,FileProtocolHandler", path)
+                : new ProcessBuilder(os.contains("mac") ? "open" : "xdg-open", path);
+        try {
+            command.start();
+        } catch (IOException e) {
+            var player = Minecraft.getInstance().player;
+            if (player != null) player.sendSystemMessage(Component.literal("[Shot] Open this file yourself: " + path));
+        }
     }
 
     private int send(FabricClientCommandSource source) {
@@ -153,7 +167,7 @@ public class WhisperShot implements ClientModInitializer {
             Files.createDirectories(dir.toPath());
             File file = new File(dir, System.currentTimeMillis() + ".jpg");
             Files.write(file.toPath(), jpg);
-            Util.getPlatform().openUri(file.toURI());
+            open(file);
         } catch (IOException e) {
             var player = Minecraft.getInstance().player;
             if (player != null) player.sendSystemMessage(Component.literal("[Shot] Could not save the image."));
