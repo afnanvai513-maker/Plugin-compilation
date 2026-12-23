@@ -1,0 +1,11 @@
+# Free key from Google AI Studio. Keep this file private.
+gemini-api-key: ""
+gemini-model: "gemini-flash-latest"
+# Let Gemini use Google Search (may not be available on the free tier)
+web-search: false
+daily-limit: 100
+# Log lines containing any of these are skipped
+ignore:
+  - "builds behind"
+  - "download the latest build"
+  - "Unable to check your version"

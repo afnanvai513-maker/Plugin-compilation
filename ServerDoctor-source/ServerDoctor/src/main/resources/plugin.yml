@@ -1,0 +1,12 @@
+name: ServerDoctor
+version: '1.1.0'
+main: com.serverdoctor.ServerDoctor
+api-version: '26.3'
+commands:
+  doctor:
+    description: Diagnose server problems
+    usage: /doctor spawn <mob> | errors | server | lag | ask <question>
+    permission: serverdoctor.use
+permissions:
+  serverdoctor.use:
+    default: op
